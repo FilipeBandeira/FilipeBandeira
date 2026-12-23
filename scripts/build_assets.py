@@ -47,7 +47,7 @@ hero = frame(1200, 360) + '<rect width="1200" height="360" rx="12" fill="url(#am
 hero += '<rect width="1200" height="360" rx="12" fill="url(#dots)"/>'
 hero += f'<circle cx="59" cy="50" r="5" fill="{GREEN}"><animate attributeName="opacity" values="1;.25;1" dur="2s" repeatCount="indefinite"/></circle>'
 hero += text(75, 55, "~/FilipeBandeira  ·  online  ·  Natal, RN", 13, MUTED, mono=True)
-hero += text(58, 153, "Filipe Bandeira", 77, WHITE, 800).replace(
+hero += text(58, 153, "Filipe Bandeira", 69, WHITE, 800).replace(
     "</text>", f'<animate attributeName="fill" values="{WHITE};{VIOLET};{CYAN};{WHITE}" dur="8s" repeatCount="indefinite"/></text>')
 hero += f'<rect x="62" y="170" width="0" height="4" rx="2" fill="{VIOLET}"><animate attributeName="width" from="0" to="157" dur=".8s" begin=".3s" fill="freeze"/></rect>'
 hero += text(62, 207, "DESENVOLVIMENTO FULL STACK · WEB / MOBILE · ENGENHARIA DE SOFTWARE", 13, VIOLET, 700, True)
