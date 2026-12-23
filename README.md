@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/profile/header.svg" width="100%" alt="Filipe Bandeira — desenvolvimento Full Stack, web e mobile, Natal, RN" />
+<img src="https://raw.githubusercontent.com/FilipeBandeira/FilipeBandeira/refs/heads/main/assets/profile/header.svg" width="100%" alt="Filipe Bandeira — desenvolvimento Full Stack, web e mobile, Natal, RN" />
 
 <br/>
 
@@ -12,13 +12,13 @@
 ## <img src="assets/profile/section-about.svg" width="880" alt="01 / Sobre" />
 
 <p align="center">
-  <img src="assets/profile/about.svg" width="880" alt="Filipe é desenvolvedor Full Stack e cursa o 7º semestre de Tecnologia da Informação no IMD/UFRN. Participou em equipe do App Auditor, Nota Potiguar e Extranet na SEFAZ-RN. Sua formação em Direito e trajetória em planejamento contribuem para a análise de requisitos e regras de negócio." />
+  <img src="https://raw.githubusercontent.com/FilipeBandeira/FilipeBandeira/refs/heads/main/assets/profile/about.svg" width="880" alt="Filipe é desenvolvedor Full Stack e cursa o 7º semestre de Tecnologia da Informação no IMD/UFRN. Participou em equipe do App Auditor, Nota Potiguar e Extranet na SEFAZ-RN. Sua formação em Direito e trajetória em planejamento contribuem para a análise de requisitos e regras de negócio." />
 </p>
 
 ## <img src="assets/profile/section-path.svg" width="880" alt="02 / Trajetória" />
 
 <p align="center">
-  <img src="assets/profile/path.svg" width="880" alt="Trajetória em desenvolvimento Full Stack na SEFAZ-RN, 7º semestre de TI no IMD/UFRN e formação anterior em Direito e planejamento." />
+  <img src="https://raw.githubusercontent.com/FilipeBandeira/FilipeBandeira/refs/heads/main/assets/profile/path.svg" width="880" alt="Trajetória em desenvolvimento Full Stack na SEFAZ-RN, 7º semestre de TI no IMD/UFRN e formação anterior em Direito e planejamento." />
 </p>
 
 ## <img src="assets/profile/section-projects.svg" width="880" alt="03 / Projetos em destaque" />
@@ -69,7 +69,7 @@
 <p align="center"><img src="assets/profile/stats.svg" width="880" alt="Estatísticas das contribuições de Filipe no GitHub" /></p>
 <p align="center"><img src="assets/profile/langs.svg" width="880" alt="Linguagens dos repositórios de Filipe" /></p>
 <p align="center"><img src="assets/profile/heatmap.svg" width="880" alt="Contribuições do último ano" /></p>
-<p align="center"><img src="assets/profile/heatmap-3d.svg" width="880" alt="Visualização tridimensional das contribuições do último ano" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/FilipeBandeira/FilipeBandeira/refs/heads/main/assets/profile/heatmap-3d.svg" width="880" alt="Visualização tridimensional das contribuições do último ano" /></p>
 
 <p align="center"><sub>Dados obtidos pela API do GitHub e atualizados diariamente. A contagem depende da visibilidade concedida ao token; as linguagens representam a composição dos repositórios, não proficiência. <a href="docs/maintaining-profile.md">Metodologia e limites</a>.</sub></p>
 
