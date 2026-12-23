@@ -8,7 +8,7 @@ import json
 import math
 import os
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 
@@ -204,25 +204,116 @@ def build_heatmap(data):
 
 
 def build_3d(data):
-    body = [card_frame(880, 350), label(24, 35, "ATIVIDADE EM 3D", 11.5, COLORS["violet"], weight=700),
-            label(856, 35, "altura = contribuições do dia", 11, COLORS["muted"], anchor="end")]
-    days = data["days"]
-    # Projeção isométrica: as semanas andam à direita, os dias descem na diagonal.
-    # Desenha de trás para frente para manter as faces visíveis.
-    maximum = max((count for _, count in days), default=1) or 1
-    for i in reversed(range(len(days))):
-        date, count = days[i]
-        week, dow = divmod(i, 7)
-        x = 57 + week*14 - dow*3.5
-        y = 108 + dow*15 + week*.5
-        height = min(72, 4 + 68*math.log1p(count)/math.log1p(maximum)) if count else 2
-        color = intensity(count)
-        body.append(f'<g opacity=".9"><path d="M{x:.1f} {y:.1f} l8 -4 l6 3 l-8 4z" fill="{color}"/>'
-                    f'<path d="M{x:.1f} {y:.1f} l0 {-height:.1f} l8 -4 l0 {height:.1f}z" fill="{color}" fill-opacity=".55"/>'
-                    f'<path d="M{x+8:.1f} {y-4:.1f} l6 3 l0 {-height:.1f} l-6 -3z" fill="{color}" fill-opacity=".8"/>'
-                    f'<title>{date}: {count}</title></g>')
-    body.append(label(24, 329, "Dados do calendário de contribuições do GitHub", 11, COLORS["muted"]))
-    return svg(880, 350, "Visualização 3D das contribuições no último ano", "".join(body))
+    # Alinha a grade pelo domingo de cada semana, inclusive nas semanas parciais.
+    grouped = {}
+    for iso_day, count in data["days"]:
+        calendar_day = date.fromisoformat(iso_day)
+        sunday = calendar_day - timedelta(days=(calendar_day.weekday() + 1) % 7)
+        grouped.setdefault(sunday, []).append((calendar_day, count))
+    weeks = sorted(grouped)[-53:]
+    maximum = max((count for days in grouped.values() for _, count in days), default=1) or 1
+    shades = ("#1b1f2e", "#3b2a6b", "#5b3fb0", "#8b6cf0", "#c4b5fd")
+    block_size = .78
+
+    def point(week, weekday, height=0):
+        return 92 + week*13.6 - weekday*8, 150 + week*2.2 + weekday*7 - height
+
+    def coordinates(*vertices):
+        return " ".join(f"{x:.1f},{y:.1f}" for x, y in vertices)
+
+    def faces(week, weekday, height):
+        a = point(week, weekday, height)
+        b = point(week+block_size, weekday, height)
+        c = point(week+block_size, weekday+block_size, height)
+        d = point(week, weekday+block_size, height)
+        base_c = point(week+block_size, weekday+block_size)
+        base_d = point(week, weekday+block_size)
+        base_b = point(week+block_size, weekday)
+        return (coordinates(a, b, c, d),
+                coordinates(base_d, base_c, c, d),
+                coordinates(base_b, base_c, c, b))
+
+    def shade(hex_color, factor):
+        channels = (int(hex_color[i:i+2], 16) for i in (1, 3, 5))
+        return "#" + "".join(f"{int(channel*factor):02x}" for channel in channels)
+
+    def level(count):
+        if count == 0:
+            return 0
+        ratio = math.sqrt(count / maximum)
+        return 1 if ratio <= .2 else 2 if ratio <= .4 else 3 if ratio <= .65 else 4
+
+    body = [card_frame(880, 350),
+            label(24, 38, "CONTRIBUIÇÕES NO ÚLTIMO ANO · 3D", 11.5, COLORS["violet"], weight=700),
+            label(856, 38, f'{data["last_year"]} contribuições', 12.5, COLORS["text"], anchor="end")]
+    week_count = len(weeks)
+    floor = coordinates(point(-.3, -.3), point(week_count+.1, -.3),
+                        point(week_count+.1, 7.1), point(-.3, 7.1))
+    body.append(f'<polygon points="{floor}" fill="#0d0f16" stroke="{COLORS["border"]}"/>')
+
+    cells = []
+    for week_index, sunday in enumerate(weeks):
+        for calendar_day, count in grouped[sunday]:
+            weekday = (calendar_day.weekday() + 1) % 7
+            cells.append((week_index+weekday, week_index, weekday, calendar_day, count))
+    cells.sort()
+    for _, week_index, weekday, calendar_day, count in cells:
+        color = shades[level(count)]
+        height = 2 if count == 0 else 4 + 92*math.sqrt(count / maximum)
+        surface = faces(week_index, weekday, height)
+        fills = (color, shade(color, .62), shade(color, .42))
+        if count:
+            flat = faces(week_index, weekday, 2)
+            delay = .25 + week_index*.03
+            pieces = []
+            for face, initial, fill in zip(surface, flat, fills):
+                pieces.append(f'<polygon points="{face}" fill="{fill}">'
+                              f'<animate attributeName="points" from="{initial}" to="{face}" '
+                              f'dur=".6s" begin="{delay:.2f}s" fill="freeze"/></polygon>')
+            body.append(f'<g opacity="0"><set attributeName="opacity" to="1" '
+                        f'begin="{delay:.2f}s" fill="freeze"/>{"".join(pieces)}'
+                        f'<title>{calendar_day.isoformat()}: {count} contribuições</title></g>')
+        else:
+            body.append('<g>' + "".join(f'<polygon points="{face}" fill="{fill}"/>'
+                                          for face, fill in zip(surface, fills))
+                        + f'<title>{calendar_day.isoformat()}: nenhuma contribuição</title></g>')
+
+    month_names = ("jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez")
+    last_month = None
+    for week_index, sunday in enumerate(weeks):
+        first_day = grouped[sunday][0][0]
+        if first_day.month != last_month and week_index < week_count-2:
+            x, y = point(week_index, 7.9)
+            body.append(label(x, y+4, month_names[first_day.month-1], 11, COLORS["muted"]))
+            last_month = first_day.month
+    for weekday, name in ((1, "seg"), (3, "qua"), (5, "sex")):
+        x, y = point(-.7, weekday+.5)
+        body.append(label(x, y+4, name, 10.5, COLORS["muted"], anchor="end"))
+
+    active = sum(count > 0 for _, count in data["days"])
+    streak = longest = 0
+    for _, count in data["days"]:
+        streak = streak + 1 if count else 0
+        longest = max(longest, streak)
+    for i, (value, caption, accent) in enumerate((
+        (str(active), "dias ativos", COLORS["cyan"]),
+        (f"{longest} dias", "maior sequência", COLORS["green"]),
+        (f'{data["last_year"] / max(active, 1):.1f}'.replace(".", ","),
+         "média por dia ativo", COLORS["violet"]),
+    )):
+        x = 24 + i*140
+        body.extend((f'<rect x="{x}" y="58" width="18" height="3" rx="1.5" fill="{accent}"/>',
+                     label(x, 86, value, 20, COLORS["text"], SANS, 800),
+                     label(x, 103, caption, 10.5, COLORS["muted"])))
+    body.append(label(690, 86, "menos", 10.5, COLORS["muted"], anchor="end"))
+    for i, color in enumerate(shades):
+        block_height = 3 + i*3
+        body.append(f'<rect x="{698+i*15}" y="{87-block_height}" width="11" '
+                    f'height="{block_height}" rx="1.5" fill="{color}"/>')
+    body.append(label(783, 86, "mais", 10.5, COLORS["muted"]))
+    body.append(label(856, 103, "altura = contribuições do dia", 10.5,
+                      COLORS["muted"], anchor="end"))
+    return svg(880, 350, "Contribuições do último ano em grade isométrica 3D", "".join(body))
 
 
 def main():

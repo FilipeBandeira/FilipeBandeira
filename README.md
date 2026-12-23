@@ -6,20 +6,19 @@
 
 <a href="https://www.linkedin.com/in/filipe-bandeira/"><img src="https://img.shields.io/badge/LINKEDIN-11131b?style=for-the-badge&logo=linkedin&logoColor=a78bfa" alt="LinkedIn de Filipe Bandeira" /></a>
 <a href="https://github.com/FilipeBandeira?tab=repositories"><img src="https://img.shields.io/badge/REPOSIT%C3%93RIOS-a78bfa?style=for-the-badge&logo=github&logoColor=0a0b10" alt="Repositórios públicos" /></a>
-<a href="https://github.com/FilipeBandeira/domino-project"><img src="https://img.shields.io/badge/DOMIN%C3%93%20COM%20IA-11131b?style=for-the-badge&logo=github&logoColor=22d3ee" alt="Projeto de dominó com agentes de IA" /></a>
 
 </div>
 
 ## <img src="assets/profile/section-about.svg" width="880" alt="01 / Sobre" />
 
 <p align="center">
-  <img src="assets/profile/about.svg" width="880" alt="Filipe desenvolve aplicações web e mobile. Estuda TI no IMD/UFRN, atua em apoio técnico no CCSA/UFRN e participou de projetos institucionais na SEFAZ-RN." />
+  <img src="assets/profile/about.svg" width="880" alt="Filipe é desenvolvedor Full Stack e cursa o 7º semestre de Tecnologia da Informação no IMD/UFRN. Participou em equipe do App Auditor, Nota Potiguar e Extranet na SEFAZ-RN. Sua formação em Direito e trajetória em planejamento contribuem para a análise de requisitos e regras de negócio." />
 </p>
 
 ## <img src="assets/profile/section-path.svg" width="880" alt="02 / Trajetória" />
 
 <p align="center">
-  <img src="assets/profile/path.svg" width="880" alt="Trajetória em desenvolvimento Full Stack na SEFAZ-RN, graduação em TI no IMD/UFRN e formação anterior em Direito e planejamento." />
+  <img src="assets/profile/path.svg" width="880" alt="Trajetória em desenvolvimento Full Stack na SEFAZ-RN, 7º semestre de TI no IMD/UFRN e formação anterior em Direito e planejamento." />
 </p>
 
 ## <img src="assets/profile/section-projects.svg" width="880" alt="03 / Projetos em destaque" />
@@ -47,7 +46,7 @@
 ## <img src="assets/profile/section-stack.svg" width="880" alt="05 / Tecnologias" />
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=cs,dotnet,angular,react,ts,js,python,java,cpp,postgres,docker,git,github,vscode&theme=dark&perline=12" alt="C#, .NET, Angular, React, TypeScript, JavaScript, Python, Java, C++, PostgreSQL, Docker, Git, GitHub e VS Code" />
+  <img src="https://skillicons.dev/icons?i=cs,dotnet,angular,react,ts,js,py,java,spring,cpp,html,css,postgres,supabase,nodejs,docker,git,github,githubactions,vscode,visualstudio,npm,md,linux&theme=dark&perline=12" alt="C#, .NET, Angular, React, TypeScript, JavaScript, Python, Java, Spring Boot, C++, HTML, CSS, PostgreSQL, Supabase, Node.js, Docker, Git, GitHub, GitHub Actions, VS Code, Visual Studio, npm, Markdown e Linux" />
 </p>
 
 ◆ **LINGUAGENS**<br>
@@ -57,13 +56,13 @@
 <kbd>Angular</kbd> <kbd>React</kbd> <kbd>.NET MAUI</kbd> <kbd>HTML</kbd> <kbd>CSS</kbd>
 
 ◆ **BACKEND E BANCO DE DADOS**<br>
-<kbd>.NET / ASP.NET</kbd> <kbd>APIs REST</kbd> <kbd>SQL</kbd> <kbd>PostgreSQL</kbd>
+<kbd>.NET / ASP.NET</kbd> <kbd>Java / Spring Boot</kbd> <kbd>Node.js (projetos)</kbd> <kbd>APIs REST</kbd> <kbd>SQL</kbd> <kbd>PostgreSQL</kbd> <kbd>Supabase</kbd>
 
 ◆ **DADOS E IA**<br>
 <kbd>Python</kbd> <kbd>Garak</kbd> <kbd>Colab</kbd> <kbd>Power BI</kbd> <kbd>Excel</kbd>
 
 ◆ **FERRAMENTAS E ESTUDOS**<br>
-<kbd>Git</kbd> <kbd>GitHub</kbd> <kbd>Docker</kbd> <kbd>Testes</kbd> <kbd>Java / Spring Boot (estudo)</kbd>
+<kbd>Git</kbd> <kbd>GitHub</kbd> <kbd>GitHub Actions</kbd> <kbd>Docker</kbd> <kbd>Visual Studio</kbd> <kbd>VS Code</kbd> <kbd>npm</kbd> <kbd>Markdown</kbd> <kbd>Linux (laboratórios)</kbd> <kbd>Testes</kbd>
 
 ## <img src="assets/profile/section-activity.svg" width="880" alt="06 / Atividade" />
 

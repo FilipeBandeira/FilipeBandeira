@@ -51,14 +51,23 @@ hero += text(58, 150, "Filipe Bandeira", 69, "url(#name)", 800)
 hero += f'<rect x="62" y="170" width="0" height="4" rx="2" fill="{VIOLET}"><animate attributeName="width" from="0" to="157" dur=".8s" begin=".3s" fill="freeze"/></rect>'
 hero += text(62, 207, "DESENVOLVIMENTO FULL STACK · WEB / MOBILE · ENGENHARIA DE SOFTWARE", 13, VIOLET, 700, True)
 hero += text(64, 250, "›", 22, GREEN, 800, True)
-phrases = ("criando apps mobile com .NET MAUI", "desenvolvendo APIs com C# e .NET", "construindo interfaces com Angular", "estudando Java e Spring Boot")
+phrases = (
+    "desenvolvendo com Java e Spring Boot",
+    "criando apps mobile com .NET MAUI",
+    "construindo APIs com C# e .NET",
+    "desenvolvendo interfaces em Angular e React",
+    "integrando sistemas, APIs e bancos SQL",
+    "aplicando Python em dados e IA",
+)
+slot, cycle = 3.5, 3.5 * len(phrases)
 for index, phrase in enumerate(phrases):
     phrase_xml = text(96, 250, phrase, 19, WHITE, mono=True)
-    start = index * 3.5
+    start = index * slot
     width = min(540, len(phrase) * 11.3 + 5)
     defs += (f'<clipPath id="type{index}"><rect x="96" y="224" height="36" width="0">'
              f'<animate attributeName="width" values="0;{width};{width};0;0" '
-             f'keyTimes="0;.10;.22;.25;1" dur="14s" begin="{start}s" repeatCount="indefinite"/>'
+             f'keyTimes="0;{1.3/cycle:.5f};{(slot-.35)/cycle:.5f};{slot/cycle:.5f};1" '
+             f'dur="{cycle}s" begin="{start}s" repeatCount="indefinite"/>'
              '</rect></clipPath>')
     hero += f'<g clip-path="url(#type{index})">{phrase_xml}</g>'
 hero += f'<rect x="96" y="230" width="10" height="23" fill="{VIOLET}" opacity=".7"><animate attributeName="opacity" values=".8;0;.8" dur="1s" repeatCount="indefinite"/></rect>'
@@ -70,7 +79,7 @@ for x, c in [(716, "#ff747a"), (734, AMBER), (752, GREEN)]:
 hero += text(918, 90, "filipe.cs", 12, DIM, mono=True, anchor="middle")
 for i, (value, color) in enumerate([
     ("var filipe = new {", WHITE), ('  local = "Natal, RN",', GREEN),
-    ('  formacao = "TI · IMD/UFRN",', CYAN), ('  experiencia = "SEFAZ-RN",', GREEN),
+    ('  formacao = "TI · UFRN · 7º semestre",', CYAN), ('  experiencia = "SEFAZ-RN",', GREEN),
     ('  projetos = "web + mobile",', CYAN), ('  foco = "Engenharia de Software"', GREEN),
     ("};", WHITE)]):
     y = 128 + i*25
@@ -101,21 +110,23 @@ about = frame(880, 330)
 about += f'<defs><clipPath id="scanClip"><rect width="880" height="330" rx="12"/></clipPath><linearGradient id="scan" x2="0" y2="1"><stop stop-color="{VIOLET}" stop-opacity="0"/><stop offset="1" stop-color="{VIOLET}" stop-opacity=".08"/></linearGradient></defs>'
 about += '<g clip-path="url(#scanClip)"><rect x="0" y="-70" width="880" height="70" fill="url(#scan)"><animateTransform attributeName="transform" type="translate" values="0 0;0 400" dur="7s" repeatCount="indefinite"/></rect></g>'
 for i, line in enumerate([
-    "Desenvolvo aplicações web e mobile, da interface às APIs e aos dados.",
-    "Atuei em equipe na SEFAZ-RN em soluções para serviços públicos.",
-    "Direito e planejamento ampliam minha visão de regras de negócio.",
+    "Sou desenvolvedor Full Stack e graduando no 7º semestre de Tecnologia da Informação",
+    "no IMD/UFRN, com experiência na construção de aplicações web e mobile, APIs e",
+    "integrações. Na SEFAZ-RN, participei em equipe do App Auditor, Nota Potiguar",
+    "e Extranet. Minha formação em Direito e trajetória em planejamento contribuem",
+    "para analisar requisitos, compreender regras de negócio e resolver problemas.",
 ]):
-    about += text(40, 52+i*28, line, 18)
-about += f'<path d="M40 134h800" stroke="{EDGE}"/>'
-about += f'<rect x="40" y="132" width="0" height="4" rx="2" fill="{VIOLET}"><animate attributeName="width" from="0" to="56" dur="1s" begin=".3s" fill="freeze"/></rect>'
+    about += text(40, 40+i*24, line, 16.5)
+about += f'<path d="M40 153h800" stroke="{EDGE}"/>'
+about += f'<rect x="40" y="151" width="0" height="4" rx="2" fill="{VIOLET}"><animate attributeName="width" from="0" to="56" dur="1s" begin=".3s" fill="freeze"/></rect>'
 for i, (label, value, color) in enumerate([
     ("AGORA", "Apoio técnico em TI no CCSA/UFRN", CYAN),
-    ("FORMAÇÃO", "Bacharelado em TI · IMD/UFRN · previsão 2028.1", VIOLET),
+    ("FORMAÇÃO", "Bacharelado em TI · IMD/UFRN · 7º semestre", VIOLET),
     ("EXPERIÊNCIA", "SEFAZ-RN · App Auditor, Nota Potiguar e Extranet", GREEN),
     ("TRAJETÓRIA", "Direito (UNIFACISA) · TP e Stefanini", AMBER),
-    ("ESTUDANDO", "Arquitetura, testes, Java e Spring Boot", PINK),
+    ("DESENVOLVO", "C#/.NET, Java/Spring Boot, Angular e React", PINK),
 ]):
-    y = 172+i*32
+    y = 185+i*31
     about += f'<g opacity="1"><rect x="42" y="{y-10}" width="8" height="8" fill="{color}" transform="rotate(45 46 {y-6})"/>'
     about += text(64, y, label, 12, color, 700, True) + text(200, y, value, 15)
     about += f'<animate attributeName="opacity" from="0" to="1" dur=".4s" begin="{.4+i*.15:.2f}s" fill="freeze"/></g>'
@@ -124,7 +135,7 @@ save("about.svg", 880, 330, "Sobre Filipe Bandeira", about)
 path = ""
 for i, (kind, name, lines, color) in enumerate([
     ("DESENVOLVIMENTO", "SEFAZ-RN", ["Estágio Full Stack", "Web, mobile, APIs e dados"], VIOLET),
-    ("FORMAÇÃO", "IMD / UFRN", ["Bacharelado em TI", "Previsão de conclusão: 2028.1"], CYAN),
+    ("FORMAÇÃO", "IMD / UFRN", ["Bacharelado em TI", "7º semestre"], CYAN),
     ("BASE MULTIDISCIPLINAR", "Direito + planejamento", ["UNIFACISA · TP · Stefanini", "Requisitos e processos"], AMBER),
 ]):
     x = i*300
