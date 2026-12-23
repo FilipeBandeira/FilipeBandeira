@@ -4,9 +4,9 @@
 
 <br/>
 
-<a href="https://www.linkedin.com/in/filipe-bandeira/"><img src="assets/profile/badge-linkedin.svg" width="182" alt="LinkedIn de Filipe Bandeira" /></a>
-<a href="https://github.com/FilipeBandeira?tab=repositories"><img src="assets/profile/badge-projects.svg" width="204" alt="Repositórios públicos" /></a>
-<a href="https://github.com/FilipeBandeira/domino-project"><img src="assets/profile/badge-featured.svg" width="190" alt="Projeto de dominó com agentes de IA" /></a>
+<a href="https://www.linkedin.com/in/filipe-bandeira/"><img src="https://img.shields.io/badge/LINKEDIN-11131b?style=for-the-badge&logo=linkedin&logoColor=a78bfa" alt="LinkedIn de Filipe Bandeira" /></a>
+<a href="https://github.com/FilipeBandeira?tab=repositories"><img src="https://img.shields.io/badge/REPOSIT%C3%93RIOS-a78bfa?style=for-the-badge&logo=github&logoColor=0a0b10" alt="Repositórios públicos" /></a>
+<a href="https://github.com/FilipeBandeira/domino-project"><img src="https://img.shields.io/badge/DOMIN%C3%93%20COM%20IA-11131b?style=for-the-badge&logo=github&logoColor=22d3ee" alt="Projeto de dominó com agentes de IA" /></a>
 
 </div>
 
@@ -33,8 +33,6 @@
   <a href="https://github.com/FilipeBandeira/projeto-BuzzFeed-angular"><img src="assets/profile/project-quiz.svg" width="49%" alt="Quiz de estudo em Angular" /></a>
 </p>
 
-<p align="center"><sub>Projetos públicos, acadêmicos e de estudo. Os trabalhos em equipe são identificados nos repositórios. A heurística de visitas do projeto imobiliário não garante a rota ótima; os projetos Angular 14 registram uma etapa de aprendizado.</sub></p>
-
 ## <img src="assets/profile/section-practice.svg" width="880" alt="04 / Atuação institucional" />
 
 <p align="center">
@@ -44,29 +42,37 @@
   <img src="assets/profile/practice-inovafaz.svg" width="49%" alt="Gamificação 2.0: proposta apresentada no InovaFAZ, sem funcionalidades em produção" />
 </p>
 
-<p align="center"><sub>Trabalhos institucionais apresentados em nível público e conceitual. Código, dados e telas internas não são publicados. Gamificação 2.0 é uma proposta de inovação.</sub></p>
+<p align="center"><sub>Trabalhos institucionais realizados em equipe. Gamificação 2.0 é uma proposta de inovação, sem funcionalidades em produção.</sub></p>
 
 ## <img src="assets/profile/section-stack.svg" width="880" alt="05 / Tecnologias" />
 
-<p align="center"><img src="assets/profile/stack.svg" width="880" alt="C#, .NET, .NET MAUI, Angular, React, TypeScript, JavaScript, SQL, Python, Java, Git, GitHub Actions, C++ e Garak" /></p>
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=cs,dotnet,angular,react,ts,js,python,java,cpp,postgres,docker,git,github,vscode&theme=dark&perline=12" alt="C#, .NET, Angular, React, TypeScript, JavaScript, Python, Java, C++, PostgreSQL, Docker, Git, GitHub e VS Code" />
+</p>
 
-◆ **ATUAÇÃO PROFISSIONAL**<br/>
-<kbd>C#</kbd> <kbd>.NET / ASP.NET</kbd> <kbd>.NET MAUI</kbd> <kbd>APIs REST</kbd> <kbd>SQL</kbd> <kbd>Angular</kbd> <kbd>React</kbd> <kbd>JavaScript</kbd> <kbd>TypeScript</kbd>
+◆ **LINGUAGENS**<br>
+<kbd>C#</kbd> <kbd>TypeScript</kbd> <kbd>JavaScript</kbd> <kbd>SQL</kbd> <kbd>Python</kbd> <kbd>Java</kbd> <kbd>C++</kbd>
 
-◆ **PROJETOS PÚBLICOS E ACADÊMICOS**<br/>
-<kbd>Python</kbd> <kbd>Tkinter</kbd> <kbd>Garak</kbd> <kbd>Java</kbd> <kbd>C</kbd> <kbd>C++</kbd> <kbd>GitHub Actions</kbd>
+◆ **WEB E MOBILE**<br>
+<kbd>Angular</kbd> <kbd>React</kbd> <kbd>.NET MAUI</kbd> <kbd>HTML</kbd> <kbd>CSS</kbd>
 
-◆ **FERRAMENTAS E PRÁTICAS**<br/>
-<kbd>Git</kbd> <kbd>GitHub</kbd> <kbd>Testes</kbd> <kbd>Depuração</kbd> <kbd>Excel</kbd> <kbd>Power BI</kbd>
+◆ **BACKEND E BANCO DE DADOS**<br>
+<kbd>.NET / ASP.NET</kbd> <kbd>APIs REST</kbd> <kbd>SQL</kbd> <kbd>PostgreSQL</kbd>
 
-◆ **EM ESTUDO E APROFUNDAMENTO**<br/>
-<kbd>Java / Spring Boot</kbd> <kbd>Arquitetura de Software</kbd> <kbd>React Native</kbd> <kbd>Flutter</kbd> <kbd>IA aplicada</kbd>
+◆ **DADOS E IA**<br>
+<kbd>Python</kbd> <kbd>Garak</kbd> <kbd>Colab</kbd> <kbd>Power BI</kbd> <kbd>Excel</kbd>
+
+◆ **FERRAMENTAS E ESTUDOS**<br>
+<kbd>Git</kbd> <kbd>GitHub</kbd> <kbd>Docker</kbd> <kbd>Testes</kbd> <kbd>Java / Spring Boot (estudo)</kbd>
 
 ## <img src="assets/profile/section-activity.svg" width="880" alt="06 / Atividade" />
 
-<p align="center"><a href="https://github.com/FilipeBandeira"><img src="assets/profile/activity.svg" width="880" alt="Ver contribuições e histórico público no calendário nativo do GitHub" /></a></p>
+<p align="center"><img src="assets/profile/stats.svg" width="880" alt="Estatísticas das contribuições de Filipe no GitHub" /></p>
+<p align="center"><img src="assets/profile/langs.svg" width="880" alt="Linguagens dos repositórios de Filipe" /></p>
+<p align="center"><img src="assets/profile/heatmap.svg" width="880" alt="Contribuições do último ano" /></p>
+<p align="center"><img src="assets/profile/heatmap-3d.svg" width="880" alt="Visualização tridimensional das contribuições do último ano" /></p>
 
-<p align="center"><sub>O calendário abaixo é mantido pelo GitHub. Linguagens de repositórios representam composição do código, não nível de domínio. Este README não publica totais de repositórios privados.</sub></p>
+<p align="center"><sub>Dados obtidos pela API do GitHub e atualizados diariamente. A contagem depende da visibilidade concedida ao token; as linguagens representam a composição dos repositórios, não proficiência. <a href="docs/maintaining-profile.md">Metodologia e limites</a>.</sub></p>
 
 ## <img src="assets/profile/section-contact.svg" width="880" alt="07 / Contato" />
 
@@ -81,6 +87,6 @@
 
 <img src="assets/profile/footer.svg" width="100%" alt="Obrigado pela visita" />
 
-<sub>Artes originais deste perfil · <a href="docs/maintaining-profile.md">Guia de manutenção</a></sub>
+<sub><a href="docs/maintaining-profile.md">Guia de manutenção</a></sub>
 
 </div>

@@ -1,0 +1,32 @@
+name: Atualizar estatísticas do perfil
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gerar dados e imagens do GitHub
+        env:
+          GH_TOKEN: ${{ secrets.METRICS_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+        run: python scripts/build_stats.py
+      - name: Publicar imagens
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/profile/stats.svg assets/profile/langs.svg assets/profile/heatmap.svg assets/profile/heatmap-3d.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "Atualiza estatísticas do perfil"
+            git push
+          fi

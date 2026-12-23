@@ -1,33 +1,33 @@
 # Manutenção do perfil
 
-O repositório FilipeBandeira/FilipeBandeira fornece o README exibido no perfil do GitHub.
+Este repositório contém o README exibido em [github.com/FilipeBandeira](https://github.com/FilipeBandeira). As descrições dos projetos institucionais são públicas e conceituais; não publique código, dados ou capturas internas.
 
-- Atualize o README.md para alterar descrições, links e tecnologias; mantenha a distinção entre experiência, projeto acadêmico e estudo.
-- Vincule o site de portfólio somente após confirmar que o endereço definitivo está publicado.
-- Não copie código, dados ou telas internas da SEFAZ-RN para este repositório.
-- Não apresente repositórios privados com links de acesso público.
-- docs/portfolio-settings.md registra o estado de setembro de 2026; partes do planejamento ficaram desatualizadas com projetos publicados depois.
+## Composição e animações
 
-## Arte
+O README usa Markdown e SVG para reproduzir a estrutura visual solicitada: cabeçalho com gradiente e texto rotativo, títulos em estilo de terminal, cards com feixe de luz, indicadores pulsantes, três cartões de trajetória, quatro gráficos e rodapé com ondas. O código do gerador foi escrito para este repositório. O SVG oferece movimento sem executar JavaScript no README do GitHub.
 
-Os SVGs originais são gerados por scripts/build_assets.py e versionados em assets/profile. O README segue a composição de seções do perfil de referência indicado pelo titular, mas os desenhos e textos foram criados para Filipe. O cabeçalho tem gradiente de cor animado e revelação progressiva; os cards têm brilho em movimento, e o rodapé tem uma onda discreta. São animações SVG embutidas: não há JavaScript, imagens remotas ou dependência de servidor.
-
-Para atualizar textos, cores ou movimento, edite o script e execute:
+Para modificar textos, cores ou animações, edite e execute:
 
 ```sh
 python3 scripts/build_assets.py
 ```
 
-O script usa a biblioteca padrão do Python. Verifique os SVGs nos temas claro e escuro do GitHub e em tela estreita. Leitores que não reproduzem animações ainda exibem os textos estáticos; descrições alternativas estão no README.
+O script usa apenas a biblioteca padrão do Python. O README aponta para os SVGs versionados em `assets/profile`. Os ícones de tecnologias e os botões dependem de `skillicons.dev` e `shields.io`, respectivamente.
 
 ## Estatísticas
 
-O README não fixa totais de commits ou contribuições. O calendário nativo do GitHub aparece abaixo do README e é vinculado na seção de atividade. O painel nessa seção é ilustrativo, sem valores numéricos. Não há dependência de serviços externos de imagem, tokens ou workflows programados.
+`scripts/build_stats.py` consulta a API GraphQL oficial do GitHub e gera `stats.svg`, `langs.svg`, `heatmap.svg` e `heatmap-3d.svg`. O workflow `.github/workflows/profile-stats.yml` roda uma vez ao dia ou manualmente, publica os SVGs quando há mudanças e usa o `GITHUB_TOKEN` temporário do próprio GitHub apenas para gravar no repositório.
 
-## Fontes desta revisão
+Configure o segredo de repositório `METRICS_TOKEN` na interface **Settings → Secrets and variables → Actions**. Ele é lido somente em memória pelo processo que consulta a API. Nunca insira o valor no README, em um commit, em uma URL ou no chat.
 
-- READMEs de domino-project, Sistema_De_Agendamentos_De_Avaliacoes_Imobiliaria, projeto-blog-angular, Lista_Encadeadas_Java e projeto-BuzzFeed-angular.
-- Notebook público seguranca-informacao-garak-red-teaming.
-- Experiência e formação fornecidas pelo titular na solicitação.
+Para reproduzir o calendário com contribuições privadas sem acesso ao código de repositórios privados, um token pessoal **classic** com apenas o escopo `read:user` é o ponto de partida. O script consulta apenas metadados de repositórios públicos para as linguagens e a contagem de repositórios. Um token com acesso diferente pode retornar contagens diferentes; confirme no primeiro workflow se as contribuições privadas estão incluídas. Não conceda o escopo amplo `repo` apenas para este perfil.
 
-Os cards são peças gráficas originais, e não capturas de tela das aplicações.
+Os quatro painéis versionados inicialmente foram gerados de dados **públicos** em 23/12/2026 com `python3 scripts/public_preview.py`. Os símbolos `—` indicam totais históricos e commits ainda não consultados com token. Depois de configurar o segredo e executar o workflow com sucesso, os quatro SVGs são atualizados automaticamente.
+
+**Definições:** contribuições e commits vêm da coleção anual do GitHub desde a criação da conta; “último ano” é a janela de aproximadamente 365 dias terminada na execução; repositórios contam projetos públicos próprios, inclusive forks; o gráfico de linguagens exclui forks e dá o mesmo peso a cada repositório próprio com código. Linguagem identificada por bytes de código não mede proficiência. Calendário privado, quando incluído pela API, apresenta apenas totais diários sem nomes ou arquivos. O horário diário é aproximado e pode variar na execução agendada do GitHub Actions.
+
+Para testar o coletor localmente, forneça `GH_TOKEN` no ambiente de execução sem salvá-lo em arquivo. No GitHub Actions ele virá do segredo `METRICS_TOKEN`.
+
+## Fontes das descrições
+
+As descrições dos projetos públicos foram conferidas nos repositórios indicados pelo titular: dominó com IA, segurança com Garak, agendamentos imobiliários, blog Angular, listas encadeadas Java e quiz Angular. A formação e a experiência profissional foram fornecidas pelo titular. O site de portfólio e um currículo em PDF não foram vinculados porque não foi confirmado um endereço publicado ou uma versão para divulgação.
