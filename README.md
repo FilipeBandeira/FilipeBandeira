@@ -6,6 +6,7 @@
 
 <a href="https://www.linkedin.com/in/filipe-bandeira/"><img src="https://img.shields.io/badge/LINKEDIN-11131b?style=for-the-badge&logo=linkedin&logoColor=a78bfa" alt="LinkedIn de Filipe Bandeira" /></a>
 <a href="https://github.com/FilipeBandeira?tab=repositories"><img src="https://img.shields.io/badge/REPOSIT%C3%93RIOS-a78bfa?style=for-the-badge&logo=github&logoColor=0a0b10" alt="Repositórios públicos" /></a>
+<a href="https://filipebandeira.github.io/my-portfolio/"><img src="https://img.shields.io/badge/PORTF%C3%93LIO-E99562?style=for-the-badge&logo=githubpages&logoColor=1E2226" alt="Portfólio de Filipe Bandeira" /></a>
 
 </div>
 
@@ -80,7 +81,8 @@
 <p><em>Aberto a oportunidades e conversas sobre desenvolvimento web, mobile e Engenharia de Software.</em></p>
 
 <a href="https://www.linkedin.com/in/filipe-bandeira/">LinkedIn</a> ·
-<a href="https://github.com/FilipeBandeira?tab=repositories">Repositórios</a>
+<a href="https://github.com/FilipeBandeira?tab=repositories">Repositórios</a> ·
+<a href="https://filipebandeira.github.io/my-portfolio/">Portfólio</a>
 
 <br/><br/>
 
